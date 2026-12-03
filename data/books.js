@@ -25,8 +25,8 @@ window.BOOKSTALL = {
   "site": {
     "title": "The Bootcamp Bookstall",
     "course": "GBC Summer Ministry Bootcamp",
-    "church": "Grace Bible Church Springwood",
-    "churchUrl": "https://springwood.gracebible.org.au/",
+    "church": "Grace Bible Church",
+    "churchUrl": "https://gracebible.org.au/",
     "programUrl": "https://gracebible.org.au/bootcamp/",
     "linksChecked": "2026-12-03"
   },

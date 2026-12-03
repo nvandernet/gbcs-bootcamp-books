@@ -138,7 +138,15 @@ button { cursor: pointer; }
 }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px 0; }
 .brand { display: block; flex: none; color: var(--cream); }
-.brand-logo { display: block; height: 56px; width: auto; aspect-ratio: 1635 / 1073; }
+/* Grace Bible Church: the circled cross and the script name */
+.lockup { display: inline-flex; align-items: center; gap: .32em; color: var(--cream); text-decoration: none; font-size: 52px; }
+.lockup-mark { flex: none; width: 1em; height: 1em; }
+.lockup-word { flex: none; height: .8em; width: calc(.8em * 4.9234); color: var(--gold); fill: currentColor; margin-top: .04em; }
+.lockup:hover .lockup-word { color: var(--gold-hi); }
+:root[data-theme="day"] .lockup:hover .lockup-word { color: var(--gold-lo); }
+/* on phones the program link gives way to the name; it is also in the footer and the six evenings */
+@media (max-width: 480px) { .topbar .lockup { font-size: 40px; } .topbar .topbar-link { display: none; } }
+@media (max-width: 330px) { .topbar .lockup-word { display: none; } }
 .topbar-link { display: inline-flex; align-items: center; gap: 7px; padding: 10px 2px; font-size: .9375rem; font-weight: 500; text-decoration: none; color: rgba(243, 235, 219, .86); white-space: nowrap; }
 .topbar-link svg { width: 15px; height: 15px; color: var(--gold); }
 .topbar-link:hover { color: var(--cream); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .3em; }
@@ -543,7 +551,7 @@ button { cursor: pointer; }
 /* ---------- Footer ---------- */
 .site-foot { background: var(--night); color: #e6dfd0; padding-block: clamp(36px, 6vw, 64px) 28px; border-top: 1px solid var(--line); }
 .foot-grid { display: grid; gap: 28px 48px; align-items: start; }
-.foot-logo { display: block; height: 96px; width: auto; aspect-ratio: 1635 / 1073; }
+.foot-lockup { font-size: 64px; }
 .foot-links { display: grid; gap: 4px; font-weight: 500; }
 .foot-links a { padding: 6px 0; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .28em; width: fit-content; }
 .foot-links a:hover { text-decoration-color: var(--gold); color: var(--gold-hi); }
@@ -865,7 +873,7 @@ html.mode-fade::view-transition-old(root), html.mode-fade::view-transition-new(r
   .topbar-link, .shelf-scroller, .shelf-hint, .hero-links, .stage, .way, .contents, .finder-tools, .save, .course-actions, .topic-foot, dialog, .toast, .card-stage, .course-cover, .skip { display: none !important; }
   body { font-size: 10.5pt; }
   .masthead, .course, .program, .site-foot { background: none !important; color: #000; border: 0; }
-  .brand-logo { height: 48px; } .brand { color: #000; }
+  .topbar .lockup { font-size: 40px; color: #000; } .lockup-word { color: #000; }
   .hero { padding-block: 12px; } .hero h1 { font-size: 30pt; background: none; -webkit-text-fill-color: #000; color: #000; animation: none; } .lede { color: #000; }
   .print-only { display: block; }
   .readings li { background: none; border-color: #bbb; }
@@ -877,5 +885,5 @@ html.mode-fade::view-transition-old(root), html.mode-fade::view-transition-new(r
   .card-title { font-size: 11pt; } .card-blurb, .card-sub { font-size: 9.5pt; }
   .card-meta { padding-top: 2pt; min-height: 0; } .card .pill { display: none; }
   .card-stores { font-size: 9pt; color: #333; }
-  .site-foot { padding: 12pt 0; } .foot-logo, .foot-links { display: none; } .foot-note { color: #000; }
+  .site-foot { padding: 12pt 0; } .foot-lockup, .foot-links { display: none; } .foot-note { color: #000; }
 }
