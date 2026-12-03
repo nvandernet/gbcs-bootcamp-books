@@ -89,3 +89,7 @@ After moving it, set `og:image` in `index.html` to the full web address of `img/
 - "Look inside" loads a preview from Google Books only when a visitor asks for it.
 - Store links were checked on 3 December 2026. Shops change their pages, so check them again before each bootcamp.
 - Fonts are used under the SIL Open Font License (see `fonts/LICENSE.txt`).
+
+## After changing a file
+
+`index.html` loads the stylesheet and scripts as `css/style.css?v=4`, `data/books.js?v=4` and `js/app.js?v=4`. When you change any of those files, raise the number in all three (to `?v=5`, and so on). That makes every visitor's browser fetch the new files instead of using an old copy.
