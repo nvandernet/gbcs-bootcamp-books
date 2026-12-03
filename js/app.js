@@ -660,6 +660,27 @@
   }
   try { if (localStorage.getItem(LAMP) === "on") root.dataset.lamp = "on"; } catch (e) {}
 
+  /* night (the default) and Bookshop by Day */
+  var MODE = "bookstall-mode", themeMeta = $('meta[name="theme-color"]');
+  function syncMode() {
+    var day = root.dataset.theme === "day";
+    $$("[data-mode]").forEach(function (b) {
+      b.setAttribute("aria-label", day ? "Switch to the dark version" : "Switch to the light version");
+      $(".mode-t", b).textContent = day ? "Dark" : "Light";
+      $("use", b).setAttribute("href", day ? "#i-moon" : "#i-sun");
+    });
+    if (themeMeta) themeMeta.content = day ? "#f4eee2" : "#070b13";
+  }
+  function setMode(day) {
+    try { localStorage.setItem(MODE, day ? "day" : "night"); } catch (e) {}
+    var apply = function () { if (day) root.dataset.theme = "day"; else delete root.dataset.theme; syncMode(); };
+    if (reduceMotion || !document.startViewTransition || $("dialog[open]")) { apply(); return; }
+    root.classList.add("mode-fade");
+    var vt; try { vt = document.startViewTransition(apply); } catch (e) { apply(); root.classList.remove("mode-fade"); return; }
+    var done = function () { root.classList.remove("mode-fade"); };
+    vt.finished.then(done, done);
+  }
+
   /* ------------------------------------------------------------ small things */
   var toastEl = $("#toast"), toastTimer;
   function toast(msg) {
@@ -700,7 +721,7 @@
   SECTIONS.forEach(function (s) { s.el = document.getElementById(s.id); });
   $("#lede").textContent = "The " + books.length + " books recommended for the " + D.site.course + ", on one shelf. Browse by topic, read what each book is about, and buy it from an Australian Christian bookshop.";
   if (D.site.linksChecked) $("#checked").textContent = "Shop links were checked on " + longDate(D.site.linksChecked) + ". Stock and prices change, so check with the shop before you order.";
-  syncSaved(); syncLamp();
+  syncSaved(); syncLamp(); syncMode();
 
   /* search */
   var q = $("#q");
@@ -732,6 +753,8 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="#book-"]');
     if (a) lastTrigger = a.closest(".card") ? $(".card-title a", a.closest(".card")) : a;
+    var mb = e.target.closest("[data-mode]");
+    if (mb) { setMode(root.dataset.theme !== "day"); return; }
     var save = e.target.closest("[data-save]");
     if (save) { e.preventDefault(); toggleSave(save.dataset.save); return; }
     var rd = e.target.closest("[data-reader]");

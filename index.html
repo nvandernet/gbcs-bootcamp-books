@@ -6,7 +6,7 @@
 <title>The Bootcamp Bookstall | GBC Summer Ministry Bootcamp</title>
 <meta name="description" content="The books recommended for the GBC Summer Ministry Bootcamp at Grace Bible Church, sorted by topic, with links to Australian Christian bookshops that stock them.">
 <meta name="theme-color" content="#070b13">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Bootcamp Bookstall">
 <meta property="og:description" content="The books recommended for the GBC Summer Ministry Bootcamp, sorted by topic, with links to Australian Christian bookshops.">
@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="img/touch-icon.png">
 <link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/work-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("bookstall-mode")==="day"){document.documentElement.dataset.theme="day";document.querySelector('meta[name="theme-color"]').content="#f4eee2"}}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -39,6 +40,8 @@
     <symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500zM12 6.500V19.500"/></symbol>
     <symbol id="i-page" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.500h7l4 4v13H7zM14 3.500v4h4M10 12h5M10 15.500h5"/></symbol>
     <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V4h10v4M7 17H4.500V9.500h15V17H17M7 14h10v6H7z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8.500h10v11H9zM6 15.500H5v-11h10v1"/></symbol>
   </defs>
 </svg>
@@ -46,7 +49,10 @@
 <header class="masthead" id="top">
   <div class="wrap topbar">
     <a class="brand" href="https://springwood.gracebible.org.au/" aria-label="Grace Bible Church Springwood, home page"><svg class="brand-logo" aria-hidden="true" fill="currentColor"><use href="#logo"/></svg></a>
-    <a class="topbar-link" href="https://gracebible.org.au/bootcamp/">Bootcamp program<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+    <div class="topbar-end">
+      <button class="mode-btn" type="button" data-mode aria-label="Switch to the light version"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="mode-t">Light</span></button>
+      <a class="topbar-link" href="https://gracebible.org.au/bootcamp/">Bootcamp program<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div>
   </div>
 
   <div class="wrap hero">
@@ -148,6 +154,7 @@
         <a href="https://gracebible.org.au/bootcamp/">Bootcamp program</a>
         <a href="https://springwood.gracebible.org.au/">Grace Bible Church Springwood</a>
         <a href="#contents">Back to the topics</a>
+        <button class="mode-btn" type="button" data-mode aria-label="Switch to the light version"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="mode-t">Light</span></button>
       </nav>
     </div>
     <p class="foot-bottom">Grace Bible Church Springwood</p>

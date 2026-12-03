@@ -712,6 +712,140 @@ dialog.morph[open], dialog.morph[open]::backdrop { animation: none; }
 #print-list { display: none; }
 .noscript { padding: 40px var(--gutter); max-width: 40rem; margin: 0 auto; font-size: 1.125rem; }
 
+/* ==========================================================================
+   Bookshop by Day: the light version. The page opens dark; a visitor can switch.
+   The day palette redefines the night tokens, then a few lit surfaces are restyled.
+   ========================================================================== */
+:root[data-theme="day"] {
+  color-scheme: light;
+  --night: #e9e0ce;
+  --deep: #f4eee2;
+  --navy: #f8f3ea;
+  --navy-2: #fdfaf4;
+  --navy-3: #ece4d4;
+  --cream: #1b2636;
+  --mist: #545e6d;
+  --gold: #85601d;
+  --gold-hi: #1b2636;
+  --gold-lo: #6b4c17;
+  --line: rgba(27, 38, 54, .12);
+  --line-2: rgba(27, 38, 54, .3);
+  --hair: rgba(27, 38, 54, .09);
+  --foil: linear-gradient(100deg, #6c4b14 0%, #b4883a 22%, #7a571a 42%, #c59b4d 60%, #6c4b14 80%, #a77a2e 100%);
+  --lamp: #b08440;
+  --ink: #1b2636;
+  --ink-soft: #525c6b;
+  --accent: #85601d;
+  --btn-bg: linear-gradient(180deg, #2b3d56, #1b2636);
+  --btn-bg-hover: linear-gradient(180deg, #364b6b, #23334a);
+  --btn-fg: #f6efe2;
+  --wood: #8a5a2e;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+:root[data-theme="day"] ::selection { background: rgba(133, 96, 29, .25); color: #1b2636; }
+:root[data-theme="day"] .skip, :root[data-theme="day"] .toast { color: #f6efe2; }
+:root[data-theme="day"] .btn { box-shadow: 0 8px 20px -12px rgba(27, 38, 54, .55); }
+:root[data-theme="day"] .btn:hover { box-shadow: 0 10px 24px -10px rgba(27, 38, 54, .5); }
+:root[data-theme="day"] .btn.quiet { box-shadow: none; }
+
+/* the window by day: morning light across cream paper */
+:root[data-theme="day"] .masthead {
+  background:
+    linear-gradient(112deg, transparent 18%, rgba(255, 252, 242, .55) 27%, transparent 36%, transparent 44%, rgba(255, 252, 242, .4) 51%, transparent 58%),
+    radial-gradient(58% 60% at 76% 44%, color-mix(in srgb, var(--amb) 24%, transparent), transparent 70%),
+    radial-gradient(90% 60% at 50% -10%, rgba(255, 255, 255, .8), transparent 62%),
+    var(--grain),
+    linear-gradient(180deg, #faf6ee 0%, #f2eadb 74%, var(--deep) 100%);
+}
+:root[data-theme="day"] .topbar-link { color: rgba(27, 38, 54, .82); }
+:root[data-theme="day"] .lede { color: #2c3747; }
+:root[data-theme="day"] .stage-book .book { -webkit-box-reflect: below 3px linear-gradient(transparent 88%, rgba(255, 255, 255, .35)); }
+:root[data-theme="day"] .course-cover .book { -webkit-box-reflect: unset; }
+
+/* the shelf stands on a wooden ledge */
+:root[data-theme="day"] .shelf::before { background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 30%, rgba(70, 45, 20, .1) 100%); }
+:root[data-theme="day"] .shelf::after {
+  height: 13px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 11px, rgba(0, 0, 0, .05) 11px 12px, transparent 12px 23px),
+    linear-gradient(180deg, #c7925a 0%, #a06b37 28%, #84552a 68%, #643f1e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, .55), 0 14px 18px -8px rgba(70, 45, 20, .5);
+}
+:root[data-theme="day"] .spine.is-on { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 1.5px #85601d, 0 -8px 22px rgba(70, 45, 20, .28); }
+:root[data-theme="day"] .shelf-label { color: var(--mist); margin-top: 24px; }
+:root[data-theme="day"] .shelf-label:hover { color: var(--ink); }
+
+/* the bar */
+:root[data-theme="day"] .way { background: rgba(249, 245, 237, .9); box-shadow: 0 14px 30px -22px rgba(70, 45, 20, .45); }
+:root[data-theme="day"] .way-tabs a[aria-current] { background: linear-gradient(180deg, transparent, rgba(133, 96, 29, .09)); }
+:root[data-theme="day"] .way-tabs a::after { box-shadow: none; }
+:root[data-theme="day"] .way-here, :root[data-theme="day"] .way-search { background: var(--navy-2); }
+:root[data-theme="day"] .list-btn .n { background: var(--gold); color: #fff8ea; }
+:root[data-theme="day"] .list-btn .n[data-n="0"] { background: rgba(27, 38, 54, .1); color: var(--ink); }
+
+/* tiles, course text, shelves */
+:root[data-theme="day"] .tile {
+  background:
+    radial-gradient(130% 78% at 50% -6%, color-mix(in srgb, var(--cl) 24%, transparent), transparent 66%),
+    linear-gradient(180deg, #fdfaf4, #f6f0e5);
+}
+:root[data-theme="day"] .tile:hover, :root[data-theme="day"] .tile:focus-visible { border-color: var(--gold); box-shadow: 0 20px 40px -26px rgba(70, 45, 20, .55); }
+:root[data-theme="day"] .fan-b .book { box-shadow: 0 0 0 1px rgba(27, 38, 54, .07), 0 8px 14px -6px rgba(70, 45, 20, .5); }
+:root[data-theme="day"] .course { background: radial-gradient(46% 78% at 14% 46%, color-mix(in srgb, var(--glow, var(--lamp)) 14%, transparent), transparent 72%), linear-gradient(180deg, #f9f4eb, var(--deep)); }
+:root[data-theme="day"] .topic::before { background: radial-gradient(44% 72% at 16% 0%, color-mix(in srgb, var(--cl) 15%, transparent), transparent 72%); }
+:root[data-theme="day"] .topic-head h2::before { box-shadow: 0 0 14px color-mix(in srgb, var(--cl) 40%, transparent); }
+:root[data-theme="day"] .on-program { background: rgba(253, 250, 244, .75); }
+:root[data-theme="day"] .next { background: linear-gradient(90deg, color-mix(in srgb, var(--cl) 13%, #fdfaf4), #fdfaf4); }
+
+/* covers by daylight: a soft shadow on the paper instead of a glow */
+:root[data-theme="day"] .book {
+  box-shadow:
+    0 0 0 1px rgba(27, 38, 54, .07),
+    0 1px 2px rgba(70, 45, 20, .22),
+    0 14px 22px -12px rgba(70, 45, 20, .5),
+    0 30px 46px -28px rgba(70, 45, 20, .4);
+}
+:root[data-theme="day"] .card-stage::after { background: radial-gradient(closest-side, rgba(70, 45, 20, .3), transparent); opacity: .7; }
+:root[data-theme="day"] .card:hover .card-stage::after { opacity: .95; }
+:root[data-theme="day"] .save { background: rgba(253, 250, 244, .95); box-shadow: 0 3px 10px rgba(70, 45, 20, .22); }
+:root[data-theme="day"] .save[aria-pressed="true"] { background: var(--gold); color: #fff8ea; border-color: var(--gold); }
+:root[data-theme="day"] .saved .book, :root[data-theme="day"] .also .book { box-shadow: 0 0 0 1px rgba(27, 38, 54, .1), 0 8px 12px -6px rgba(70, 45, 20, .45); }
+:root[data-theme="day"] .program { background: radial-gradient(60% 50% at 80% 0%, rgba(176, 132, 64, .1), transparent 70%); }
+
+/* the footer stays night-blue, like the sign over the door */
+:root[data-theme="day"] .site-foot {
+  --mist: #a7b1bf; --gold: #d9b76e; --gold-hi: #f4e2b0; --cream: #f3ebdb; --ink: #f3ebdb; --ink-soft: #a7b1bf;
+  --line: rgba(217, 183, 110, .17); --line-2: rgba(217, 183, 110, .42); --hair: rgba(243, 235, 219, .1);
+  background: #121b29; border-top: 0;
+}
+
+/* dialogs */
+:root[data-theme="day"] dialog::backdrop { background: rgba(27, 38, 54, .42); }
+:root[data-theme="day"] .sheet, :root[data-theme="day"] .jump { box-shadow: 0 40px 100px rgba(27, 38, 54, .35); }
+:root[data-theme="day"] .drawer { box-shadow: -20px 0 60px rgba(27, 38, 54, .25); }
+:root[data-theme="day"] .sheet-cover { background: #efe7d7; color: var(--ink); }
+:root[data-theme="day"] .sheet-amb { filter: blur(50px) saturate(1.2) brightness(1.15); opacity: .45; }
+:root[data-theme="day"] .sheet-cover::after { background: radial-gradient(90% 70% at 50% 34%, rgba(244, 238, 226, .05), rgba(244, 238, 226, .7)), var(--grain); }
+:root[data-theme="day"] .sheet-cover .book { box-shadow: 0 0 0 1px rgba(27, 38, 54, .08), 0 2px 3px rgba(70, 45, 20, .25), 0 22px 34px -12px rgba(70, 45, 20, .5), 0 46px 70px -30px rgba(70, 45, 20, .4); }
+:root[data-theme="day"] .inside .btn.quiet { border-color: rgba(27, 38, 54, .45); color: var(--ink); background: rgba(255, 255, 255, .5); }
+:root[data-theme="day"] .inside .btn.quiet:hover { background: rgba(255, 255, 255, .85); border-color: var(--ink); }
+:root[data-theme="day"] .inside-note { color: var(--ink-soft); }
+:root[data-theme="day"] #book-lamp { display: none; }
+
+/* the switch between night and day */
+.mode-btn {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px 0 10px;
+  background: transparent; border: 1px solid var(--line-2); border-radius: 20px; color: var(--cream); font-size: .875rem; font-weight: 500;
+  transition: background-color .15s, border-color .15s;
+}
+.mode-btn:hover { background: color-mix(in srgb, var(--gold) 14%, transparent); border-color: var(--gold); }
+.mode-btn svg { width: 18px; height: 18px; color: var(--gold); }
+.topbar-end { display: flex; align-items: center; gap: 8px 18px; }
+.foot-links .mode-btn { margin-top: 8px; width: fit-content; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .24s; }
+html.mode-fade::view-transition-old(root), html.mode-fade::view-transition-new(root) { animation-duration: .5s; }
+@media (max-width: 480px) { .topbar .mode-btn { padding: 0; width: 40px; justify-content: center; } .topbar .mode-t { display: none; } }
+
 /* ---------- Motion and print ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -719,8 +853,6 @@ dialog.morph[open], dialog.morph[open]::backdrop { animation: none; }
   .book img { opacity: 1; }
 }
 ::view-transition-group(cover) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .24s; }
-
 @media print {
   html.print-list body > *:not(#print-list) { display: none !important; }
   html.print-list #print-list { display: block !important; font-family: var(--serif); }
