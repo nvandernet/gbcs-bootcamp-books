@@ -35,6 +35,16 @@
     return a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
   }
   var authors = function (b) { return joinAnd(b.authors); };
+  // Authors' names as links, for the book page. An author with no entry in the data stays plain text.
+  function authorsHTML(b) {
+    var A = D.authors || {};
+    return joinAnd(b.authors.map(function (n) {
+      var a = A[n];
+      if (!a || !a.url) return esc(n);
+      return '<a href="' + esc(a.url) + '" target="_blank" rel="noopener" title="' +
+        esc("About " + n + (a.at ? ": " + a.at : "") + " (opens in a new tab)") + '">' + esc(n) + "</a>";
+    }));
+  }
   function surname(n) {
     if (/^The /.test(n)) return "";
     var p = n.replace(/,? (Jr\.?|Sr\.?|II|III)$/, "").trim().split(" ");
@@ -481,7 +491,7 @@
     $("#book-body").innerHTML =
       '<h2 id="book-title">' + esc(b.title) + "</h2>" +
       (b.subtitle ? '<p class="sheet-sub">' + esc(b.subtitle) + "</p>" : "") +
-      '<p class="sheet-author">' + esc(authors(b)) + "</p>" +
+      '<p class="sheet-author">' + authorsHTML(b) + "</p>" +
       (b.short ? '<p class="sheet-lede">' + esc(b.short) + "</p>" : "") +
       '<section class="buy" aria-labelledby="buy-h"><h3 id="buy-h">Where to buy</h3><div class="stores">' + storesHTML(b) + "</div>" +
       '<p class="fine">' + (onlyAmazon ? "We could not find the current edition at the Australian Christian bookshops we checked. " : "Each button opens the shop’s page for this book. ") + "Prices and stock change.</p></section>" +

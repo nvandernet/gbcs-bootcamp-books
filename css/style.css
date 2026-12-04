@@ -544,6 +544,8 @@ dialog.morph[open], dialog.morph[open]::backdrop { animation: none; }
 .sheet h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.875rem); line-height: 1.05; letter-spacing: -.008em; text-wrap: balance; color: var(--gold-hi); }
 .sheet-sub { margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: 1.125rem; line-height: 1.35; color: var(--ink-soft); text-wrap: balance; }
 .sheet-author { margin-top: 14px; font-weight: 500; font-size: 1.0625rem; color: var(--accent); }
+.sheet-author a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 42%, transparent); text-decoration-thickness: 1px; text-underline-offset: .26em; transition: text-decoration-color .15s; }
+.sheet-author a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .sheet-lede { margin-top: 18px; font-family: var(--serif); font-size: 1.1875rem; line-height: 1.52; text-wrap: pretty; }
 .sheet h3 { font-family: var(--sans); font-size: .9375rem; font-weight: 600; color: var(--accent); }
 .buy { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--rule-strong); }

@@ -12,6 +12,12 @@
 
   Topics: name is the heading on the page. nav is an optional shorter name for the bar at the top.
 
+  Authors: the "authors" list near the end gives one link for each author's name on a book's page.
+    url  : the page the name opens (the author's own site, ministry, church, college or publisher)
+    kind : what sort of page it is
+    at   : the name of that site, shown when someone hovers over the link
+  To remove a link, delete that author's entry. The name then shows as plain text.
+
   Covers: each book has a large cover in the covers folder and a small one in covers/s,
   both named after the book's id, for example covers/the-cross-of-christ.jpg.
     cover, thumb : the two image files
@@ -19,7 +25,7 @@
     color, glow  : the spine colour and the light the cover throws, both taken from the cover
   If a cover is missing, the site draws a plain cloth cover with the title instead.
 
-  Links last checked: 3 December 2026.
+  Links last checked: 3 December 2026. Author links last checked: 4 December 2026.
 */
 window.BOOKSTALL = {
   "site": {
@@ -28,7 +34,8 @@ window.BOOKSTALL = {
     "church": "Grace Bible Church",
     "churchUrl": "https://gracebible.org.au/",
     "programUrl": "https://gracebible.org.au/bootcamp/",
-    "linksChecked": "2026-12-03"
+    "linksChecked": "2026-12-03",
+    "authorLinksChecked": "2026-12-04"
   },
   "stores": [
     {
@@ -1609,5 +1616,232 @@ window.BOOKSTALL = {
       "color": "#cfb383",
       "glow": "#cfb381"
     }
-  ]
+  ],
+  "authors": {
+    "Andrew David Naselli": {
+      "url": "https://andynaselli.com/about",
+      "kind": "own site",
+      "at": "his own website"
+    },
+    "Andy Johnson": {
+      "url": "https://9marks.org/by-author/andy-johnson/",
+      "kind": "ministry",
+      "at": "9Marks"
+    },
+    "Bobby Jamieson": {
+      "url": "https://www.crossway.org/authors/bobby-jamieson/",
+      "kind": "publisher",
+      "at": "Crossway"
+    },
+    "Bruce Milne": {
+      "url": "https://ivpbooks.com/blog/tribute-to-bruce-milne.html",
+      "kind": "publisher",
+      "at": "IVP's tribute to him"
+    },
+    "C. H. Spurgeon": {
+      "url": "https://www.spurgeon.org/",
+      "kind": "ministry",
+      "at": "The Spurgeon Library"
+    },
+    "Christopher Ash": {
+      "url": "https://www.thegoodbook.com/authors/christopher-ash",
+      "kind": "publisher",
+      "at": "The Good Book Company"
+    },
+    "Colin Marshall": {
+      "url": "https://www.vinegrowers.com/",
+      "kind": "ministry",
+      "at": "Vinegrowers"
+    },
+    "Craig Hamilton": {
+      "url": "https://www.revcraighamilton.com/",
+      "kind": "own site",
+      "at": "his own website"
+    },
+    "D. A. Carson": {
+      "url": "https://www.thegospelcoalition.org/profile/don-carson/",
+      "kind": "ministry",
+      "at": "The Gospel Coalition"
+    },
+    "David Helm": {
+      "url": "https://simeontrust.org/post-author/david-r-helm/",
+      "kind": "ministry",
+      "at": "the Charles Simeon Trust"
+    },
+    "Douglas Stuart": {
+      "url": "https://en.wikipedia.org/wiki/Douglas_Stuart_(biblical_scholar)",
+      "kind": "wikipedia",
+      "at": "Wikipedia"
+    },
+    "Gary Millar": {
+      "url": "https://www.qtc.edu.au/staff/gary-millar/",
+      "kind": "college",
+      "at": "Queensland Theological College"
+    },
+    "Glen Scrivener": {
+      "url": "https://speaklife.org.uk/",
+      "kind": "ministry",
+      "at": "Speak Life"
+    },
+    "Gordon D. Fee": {
+      "url": "https://www.regent-college.edu/faculty/in-memoriam-list/fee-gordon/",
+      "kind": "college",
+      "at": "Regent College"
+    },
+    "Graeme Goldsworthy": {
+      "url": "https://www.thegospelcoalition.org/profile/graeme-goldsworthy/",
+      "kind": "ministry",
+      "at": "The Gospel Coalition"
+    },
+    "Greg Gilbert": {
+      "url": "https://thirdavenue.org/staff",
+      "kind": "church",
+      "at": "Third Avenue Baptist Church"
+    },
+    "J. Daniel Hays": {
+      "url": "https://swbts.edu/staff/j-daniel-hays/",
+      "kind": "college",
+      "at": "Southwestern Baptist Theological Seminary"
+    },
+    "J. I. Packer": {
+      "url": "https://www.regent-college.edu/faculty/in-memoriam-list/packer-ji/",
+      "kind": "college",
+      "at": "Regent College"
+    },
+    "J. Scott Duvall": {
+      "url": "https://swbts.edu/staff/j-scott-duvall/",
+      "kind": "college",
+      "at": "Southwestern Baptist Theological Seminary"
+    },
+    "Jason S. DeRouchie": {
+      "url": "https://jasonderouchie.com/about/",
+      "kind": "own site",
+      "at": "his own website"
+    },
+    "Jen Wilkin": {
+      "url": "https://www.jenwilkin.net/",
+      "kind": "own site",
+      "at": "her own website"
+    },
+    "John Stott": {
+      "url": "https://johnstott.org/",
+      "kind": "ministry",
+      "at": "the John Stott website"
+    },
+    "Jonathan T. Pennington": {
+      "url": "https://www.jonathanpennington.com/",
+      "kind": "own site",
+      "at": "his own website"
+    },
+    "Justin Schell": {
+      "url": "https://lausanne.org/leader/justin-schell",
+      "kind": "ministry",
+      "at": "the Lausanne Movement"
+    },
+    "Keith D. Stanglin": {
+      "url": "https://www.christian-studies.org/about",
+      "kind": "college",
+      "at": "the Center for Christian Studies"
+    },
+    "Kevin DeYoung": {
+      "url": "https://clearlyreformed.org/about/",
+      "kind": "own site",
+      "at": "Clearly Reformed"
+    },
+    "Marshall Segal": {
+      "url": "https://www.desiringgod.org/authors/marshall-segal",
+      "kind": "ministry",
+      "at": "Desiring God"
+    },
+    "Michael Lawrence": {
+      "url": "https://www.hinsonchurch.org/leadership-1/2018/9/18/michael-lawrence",
+      "kind": "church",
+      "at": "Hinson Baptist Church"
+    },
+    "Paul David Tripp": {
+      "url": "https://www.paultripp.com/about",
+      "kind": "own site",
+      "at": "his own website"
+    },
+    "Paul Grimmond": {
+      "url": "https://moore.edu.au/faculty/paul-grimmond/",
+      "kind": "college",
+      "at": "Moore College"
+    },
+    "R. C. Sproul": {
+      "url": "https://www.ligonier.org/learn/teachers/rc-sproul",
+      "kind": "ministry",
+      "at": "Ligonier Ministries"
+    },
+    "Ray Lubeck": {
+      "url": "https://wipfandstock.com/collections/author/ray-lubeck",
+      "kind": "publisher",
+      "at": "Wipf and Stock"
+    },
+    "Richard Borgonon": {
+      "url": "https://www.theword121.com/post/meet-the-team/richard-borgonon",
+      "kind": "ministry",
+      "at": "The Word One to One"
+    },
+    "Richard Chin": {
+      "url": "https://au.thegospelcoalition.org/profile/richard-chin/",
+      "kind": "ministry",
+      "at": "The Gospel Coalition Australia"
+    },
+    "Rico Tice": {
+      "url": "https://www.honestevangelism.com/about/",
+      "kind": "ministry",
+      "at": "Honest Evangelism"
+    },
+    "Robert L. Plummer": {
+      "url": "https://www.sbts.edu/faculty/robert-l-plummer/",
+      "kind": "college",
+      "at": "The Southern Baptist Theological Seminary"
+    },
+    "Sean DeMars": {
+      "url": "https://www.crossway.org/authors/sean-demars/",
+      "kind": "publisher",
+      "at": "Crossway"
+    },
+    "Sidney Greidanus": {
+      "url": "https://www.crossway.org/authors/sidney-greidanus/",
+      "kind": "publisher",
+      "at": "Crossway"
+    },
+    "Stephen Wellum": {
+      "url": "https://www.sbts.edu/faculty/stephen-j-wellum/",
+      "kind": "college",
+      "at": "The Southern Baptist Theological Seminary"
+    },
+    "The Word One to One": {
+      "url": "https://www.theword121.com/",
+      "kind": "ministry",
+      "at": "its own website"
+    },
+    "Tony Payne": {
+      "url": "https://www.twoways.news/about",
+      "kind": "own site",
+      "at": "Two Ways News"
+    },
+    "Trent Hunter": {
+      "url": "https://trenthunter.com/about/",
+      "kind": "own site",
+      "at": "his own website"
+    },
+    "Vaughan Roberts": {
+      "url": "https://www.thegospelcoalition.org/profile/vaughan-roberts/",
+      "kind": "ministry",
+      "at": "The Gospel Coalition"
+    },
+    "Walter C. Kaiser Jr.": {
+      "url": "https://en.wikipedia.org/wiki/Walter_Kaiser_Jr.",
+      "kind": "wikipedia",
+      "at": "Wikipedia"
+    },
+    "William Taylor": {
+      "url": "https://www.st-helens.org.uk/about/meet-our-team/",
+      "kind": "church",
+      "at": "St Helen's Bishopsgate"
+    }
+  }
 };
