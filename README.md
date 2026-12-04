@@ -12,7 +12,7 @@ It is a plain static site. There is nothing to install and nothing to build. Cop
 | `data/books.js` | **All the content.** Every book, topic, store link and bootcamp date lives here |
 | `covers/` | Two JPGs per book, named after the book's `id`: a large one in `covers/` and a small one in `covers/s/` |
 | `css/style.css` | The design |
-| `js/app.js` | The shelf, the bar that shows where you are, search, the book pages, My list |
+| `js/app.js` | The light on the title, the topic tiles, the bar that shows where you are, search, the book pages, My list |
 | `fonts/` | Libre Caslon and Work Sans, hosted with the site |
 | `img/` | Church logo, icons and the image shown when the link is shared |
 
@@ -64,7 +64,7 @@ Each book has two cover files with the same name:
 To replace a cover, save the new image over **both** files, at those widths. Then update three values in the book's entry in `books.js`:
 
 - `coverRatio`: the image's width divided by its height
-- `color`: the colour of the book's spine on the shelf
+- `color`: the colour of the plain cloth cover that shows if the image fails to load
 - `glow`: the colour of the light the cover throws on the page behind it
 
 A book with no `cover` in `books.js` gets a plain cloth cover with its title.
@@ -92,4 +92,4 @@ After moving it, set `og:image` in `index.html` to the full web address of `img/
 
 ## After changing a file
 
-`index.html` loads the stylesheet and scripts as `css/style.css?v=6`, `data/books.js?v=6` and `js/app.js?v=6`. When you change any of those files, raise the number in all three (to `?v=7`, and so on). That makes every visitor's browser fetch the new files instead of using an old copy.
+`index.html` loads the stylesheet and scripts as `css/style.css?v=7`, `data/books.js?v=7` and `js/app.js?v=7`. When you change any of those files, raise the number in all three (to `?v=8`, and so on). That makes every visitor's browser fetch the new files instead of using an old copy.

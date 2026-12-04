@@ -113,121 +113,41 @@
   document.addEventListener("load", function (e) { if (isCoverImg(e.target)) e.target.classList.add("in"); }, true);
   document.addEventListener("error", function (e) { if (isCoverImg(e.target)) e.target.remove(); }, true);
 
-  /* ------------------------------------------------------------ the shelf and the book pulled out of it */
-  var mast = $(".masthead"), shelf = $("#shelf"), scroller = $("#shelf-scroller"), stage = $("#stage");
-  var featured = null;
-  var sharpStage = mq("(min-width: 980px)") && (window.devicePixelRatio || 1) > 1.2;
-
-  function stageHTML(b) {
-    var t = topicOf(b);
-    return '<a class="stage-book" href="#book-' + b.id + '" tabindex="-1" aria-hidden="true">' + coverHTML(b, sharpStage ? "big" : "tiny", true) + "</a>" +
-      '<div class="stage-cap">' +
-      '<p class="stage-topic" style="--cl:' + t.cloth + '"><span class="dot" aria-hidden="true"></span>' + esc(t.name) + "</p>" +
-      '<p class="stage-title">' + esc(b.title) + "</p>" +
-      '<p class="stage-by">' + esc(authors(b)) + (b.pages ? "<span>" + b.pages + " pages</span>" : "") + "</p>" +
-      '<a class="btn" href="#book-' + b.id + '">Open this book</a></div>';
-  }
-  function feature(id) {
-    var b = bookBy[id];
-    if (!b || featured === id) return;
-    featured = id;
-    $$(".spine.is-on", shelf).forEach(function (s) { s.classList.remove("is-on"); });
-    var sp = $('.spine[data-id="' + id + '"]', shelf);
-    if (sp) sp.classList.add("is-on");
-    mast.style.setProperty("--amb", glowOf(b));
-    stage.innerHTML = stageHTML(b);
-    stage.classList.remove("swap"); void stage.offsetWidth; stage.classList.add("swap");
-    return sp;
-  }
-
-  function renderShelf() {
-    var groups = [COURSE].concat(liveTopics), i = 0, html = "", leads = [];
-    groups.forEach(function (g) {
-      var list = books.filter(function (b) { return b.topic === g.id; });
-      if (!list.length) return;
-      leads.push(list[0].id);
-      var total = 0;
-      var spines = list.map(function (b) {
-        var pages = b.pages || 200, h = hash(b.id);
-        var w = Math.round(26 + pages / 16);
-        total += w;
-        var tall = 76 + (h % 23);
-        if (pages >= 500) tall = Math.max(tall, 93);
-        var c = colourOf(b);
-        var size = pages < 130 ? " thin" : pages >= 550 ? " brick" : pages >= 300 ? " thick" : "";
-        var face = ["", " sans", " ital", " band"][(h >>> 3) % 4];
-        var a = surnames(b);
-        return '<a class="spine' + size + face + '" href="#book-' + b.id + '" data-id="' + b.id + '" tabindex="' + (i === 0 ? 0 : -1) + '"' +
-          ' style="--w:' + w + ";--h:" + tall + "%;--c:" + c + ";--g:" + glowOf(b) + ";--t:" + (isLight(c) ? "#1c2a3a" : "#f6efe2") + ";--i:" + (i++) + '"' +
-          ' aria-label="' + esc(b.title + " by " + authors(b) + (b.pages ? ", " + b.pages + " pages" : "")) + '">' +
-          '<span class="spine-title">' + esc(b.spine || b.title) + "</span>" + (a ? '<span class="spine-author">' + esc(a) + "</span>" : "") + "</a>";
-      }).join("");
-      html += '<div class="shelf-group' + (g.id === COURSE.id ? " solo" : "") + '" style="flex:' + total + " 1 0;--cl:" + g.cloth + '"><div class="spines">' + spines + "</div>" +
-        '<a class="shelf-label" href="#' + (g.id === COURSE.id ? "course-text" : "topic-" + g.id) + '" tabindex="-1">' + esc(g.name) + "</a></div>";
-    });
-    shelf.innerHTML = html;
-    fitSpines();
-    var refit; window.addEventListener("resize", function () { clearTimeout(refit); refit = setTimeout(fitSpines, 150); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSpines);
-
-    /* one tab stop for the whole shelf; arrow keys move along it */
-    shelf.addEventListener("keydown", function (e) {
-      var all = $$(".spine", shelf), at = all.indexOf(document.activeElement);
-      if (at < 0) return;
-      var to = e.key === "ArrowRight" ? at + 1 : e.key === "ArrowLeft" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : -1;
-      if (to < 0 || to >= all.length) return;
-      e.preventDefault();
-      all[at].tabIndex = -1; all[to].tabIndex = 0; all[to].focus();
-      all[to].scrollIntoView({ block: "nearest", inline: "nearest" });
-    });
-
-    /* The stage shows one book face out. It walks along the shelf by itself until someone takes over. */
-    var at = 0, timer = null, inView = true, taken = false;
-    function take() { taken = true; if (timer) { clearInterval(timer); timer = null; } }
-    feature(leads[0]);
-    if (!reduceMotion && leads.length > 1) {
-      timer = setInterval(function () {
-        if (taken || document.hidden || !inView || !scroller.offsetWidth || $("dialog[open]")) return;
-        at = (at + 1) % leads.length;
-        var sp = feature(leads[at]);
-        if (sp && scroller.scrollWidth > scroller.clientWidth + 4) {
-          scroller.scrollTo({ left: Math.max(0, sp.offsetLeft - scroller.clientWidth * 0.35), behavior: "smooth" });
-        }
-      }, 6500);
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0.35 }).observe(mast);
-      ["pointerdown", "wheel", "keydown", "touchstart"].forEach(function (ev) { scroller.addEventListener(ev, take, { passive: true }); });
-      stage.addEventListener("pointerenter", take);
-      stage.addEventListener("focusin", take);
+  /* ------------------------------------------------------------ the lamp: light that moves across the gold title */
+  (function () {
+    var mast = $(".masthead"), title = $(".hero h1");
+    if (!mast || !title) return;
+    var cur = { x: 1.15, y: 0.3 }, to = { x: 0.3, y: 0.42 }, pointerIn = false, visible = true, raf = 0;
+    function paint() {
+      var m = mast.getBoundingClientRect(), h = title.getBoundingClientRect();
+      mast.style.setProperty("--lx", (cur.x * 100).toFixed(2) + "%");
+      mast.style.setProperty("--ly", (cur.y * 100).toFixed(2) + "%");
+      title.style.setProperty("--hx", (m.left + cur.x * m.width - h.left).toFixed(1) + "px");
+      title.style.setProperty("--hy", (m.top + cur.y * m.height - h.top).toFixed(1) + "px");
+      title.style.setProperty("--fp", (15 + cur.x * 70).toFixed(2) + "%");
     }
-
-    var lastPointer = "mouse", wasOut = null;
-    shelf.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || "mouse"; wasOut = featured; });
-    shelf.addEventListener("pointerover", function (e) {
+    if (reduceMotion) { cur = to; paint(); return; }
+    function frame(now) {
+      raf = 0;
+      if (!pointerIn) { /* with no mouse on it, the light drifts slowly by itself */
+        var t = now / 1000;
+        to.x = 0.5 + 0.44 * Math.sin(t / 5.5); to.y = 0.42 + 0.14 * Math.sin(t / 3.7 + 1);
+      }
+      cur.x += (to.x - cur.x) * 0.055; cur.y += (to.y - cur.y) * 0.055;
+      paint();
+      go();
+    }
+    function go() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+    mast.addEventListener("pointermove", function (e) {
       if (e.pointerType === "touch") return;
-      var s = e.target.closest(".spine");
-      if (s) { take(); feature(s.dataset.id); }
+      var m = mast.getBoundingClientRect();
+      pointerIn = true; to.x = (e.clientX - m.left) / m.width; to.y = (e.clientY - m.top) / m.height;
     });
-    shelf.addEventListener("focusin", function (e) {
-      var s = e.target.closest(".spine"); if (!s) return;
-      take(); feature(s.dataset.id);
-    });
-    /* by touch, the first tap pulls a book out and the second opens it */
-    shelf.addEventListener("click", function (e) {
-      var s = e.target.closest(".spine"); if (!s) return;
-      take();
-      if (lastPointer === "touch" && wasOut !== s.dataset.id) { e.preventDefault(); feature(s.dataset.id); }
-    });
-  }
-
-  /* Wide spines take a two-line title. If a title still will not fit, the author's name gives way. */
-  function fitSpines() {
-    var all = $$(".spine", shelf);
-    all.forEach(function (el) { el.classList.remove("two", "noauthor"); });
-    var wide = all.map(function (el) { return el.getBoundingClientRect().width >= 31; });
-    all.forEach(function (el, i) { if (wide[i]) el.classList.add("two"); });
-    var cut = all.map(function (el) { var t = el.firstElementChild; return t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1; });
-    all.forEach(function (el, i) { if (cut[i]) el.classList.add("noauthor"); });
-  }
+    mast.addEventListener("pointerleave", function () { pointerIn = false; });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; go(); }).observe(mast);
+    document.addEventListener("visibilitychange", go);
+    go();
+  })();
 
   /* ------------------------------------------------------------ sections: the bar, the jump menu, the tiles */
   var SECTIONS = [{ id: "contents", name: "All topics", nav: "All topics" }];
@@ -236,10 +156,11 @@
   if (D.program && D.program.length) SECTIONS.push({ id: "program", name: "Schedule", nav: "Schedule" });
 
   function ordinal(n) { var v = n % 100, s = ["th", "st", "nd", "rd"]; return n + '<span class="ord">' + (s[(v - 20) % 10] || s[v] || s[0]) + "</span>"; }
-  function fanHTML(list) {
-    var n = Math.min(list.length, 3);
+  function fanHTML(list, max) {
+    var n = Math.min(list.length, max || 3);
     return '<span class="fan" aria-hidden="true">' + list.slice(0, n).map(function (b, i) {
-      return '<span class="fan-b" style="--i:' + (i + (3 - n) / 2) + '">' + coverHTML(b, "tiny") + "</span>";
+      var o = i - (n - 1) / 2; /* how far this cover sits from the middle of the fan */
+      return '<span class="fan-b' + (Math.abs(o) > 1 ? " extra" : "") + '" style="--o:' + o + ";z-index:" + (10 - Math.round(Math.abs(o) * 2)) + '">' + coverHTML(b, "tiny") + "</span>";
     }).join("") + "</span>";
   }
   function renderWay() {
@@ -259,14 +180,16 @@
       html += '<li><a class="tile" href="#course-text" style="--cl:' + glowOf(cb) + '">' + fanHTML([cb]) +
         '<b class="tile-name">The course text</b><span class="tile-n">' + nBooks(1) + "</span></a></li>";
     }
+    /* the biggest topic gets a double-width tile */
+    var big = liveTopics.reduce(function (a, t) { return t._n > a._n ? t : a; }, liveTopics[0]);
     liveTopics.forEach(function (t) {
-      var list = books.filter(function (b) { return b.topic === t.id; });
-      html += '<li><a class="tile" href="#topic-' + t.id + '" style="--cl:' + t.cloth + '">' + fanHTML(list) +
+      var list = books.filter(function (b) { return b.topic === t.id; }), wide = t === big && t._n >= 6;
+      html += "<li" + (wide ? ' class="wide"' : "") + '><a class="tile" href="#topic-' + t.id + '" style="--cl:' + t.cloth + '">' + fanHTML(list, wide ? 5 : 3) +
         '<b class="tile-name">' + esc(t.name) + '</b><span class="tile-n">' + nBooks(list.length) + "</span></a></li>";
     });
     if (D.program && D.program.length) {
       var first = dateParts(D.program[0].date);
-      html += '<li><a class="tile tile-dates" href="#program" style="--cl:#cdb07a"><span class="dates" aria-hidden="true">' +
+      html += '<li class="wide"><a class="tile tile-dates" href="#program" style="--cl:#cdb07a"><span class="dates" aria-hidden="true">' +
         D.program.map(function (e) { return "<i>" + ordinal(dateParts(e.date).n) + "</i>"; }).join("") + "</span>" +
         '<b class="tile-name">See schedule</b><span class="tile-n">' + first.month + " " + first.year + "</span></a></li>";
     }
@@ -589,7 +512,7 @@
   }
   function openBook(id) {
     var lt = lastTrigger && lastTrigger.isConnected ? lastTrigger : null;
-    var src = lt && (lt.closest(".card, .course-grid, .stage") || (lt.classList.contains("spine") && lt.dataset.id === featured ? stage : null));
+    var src = lt && lt.closest(".card, .course-grid");
     var from = src && $(".book", src);
     if (bookDlg.open || !from || reduceMotion || !document.startViewTransition) { bookDlg.classList.remove("morph"); showBook(id); return; }
     /* The cover travels from the stall to the book page. */
@@ -710,7 +633,6 @@
   }
 
   /* ------------------------------------------------------------ start */
-  renderShelf();
   renderWay();
   renderTiles();
   renderCourse();
@@ -720,6 +642,14 @@
   $("#lede").textContent = "The " + books.length + " books recommended for the " + D.site.course + ", in one place. Browse by topic, read what each book is about, and buy it from an Australian Christian bookshop.";
   if (D.site.linksChecked) $("#checked").textContent = "Shop links were checked on " + longDate(D.site.linksChecked) + ". Stock and prices change, so check with the shop before you order.";
   syncSaved(); syncLamp(); syncMode();
+
+  /* each tile lights up in its own colour under the pointer */
+  $("#tiles").addEventListener("pointermove", function (e) {
+    var t = e.target.closest(".tile"); if (!t || e.pointerType === "touch") return;
+    var r = t.getBoundingClientRect();
+    t.style.setProperty("--tx", (e.clientX - r.left).toFixed(0) + "px");
+    t.style.setProperty("--ty", (e.clientY - r.top).toFixed(0) + "px");
+  });
 
   /* search */
   var q = $("#q");
