@@ -50,7 +50,7 @@ Open `data/books.js` in any text editor. Each book looks like this:
 - **Change the order:** move the entry. Books appear in the order they are listed.
 - **Stores:** a store button only shows when the book has a link for that store. The store order is set once, in the `stores` list at the top of the file.
 - **Look inside:** `preview.googleId` is the book's Google Books ID. `excerpt` is a link to a free sample.
-- **Bootcamp dates:** the `courseText`, `topics[].program` and `program` sections hold the reading schedule and the six evenings.
+- **Bootcamp dates:** the `courseText`, `topics[].program` and `program` sections hold the reading schedule and the Schedule section (the six evenings).
 
 Keep the commas and quote marks as they are. If the page goes blank after an edit, a comma or quote mark is usually missing.
 
@@ -92,4 +92,4 @@ After moving it, set `og:image` in `index.html` to the full web address of `img/
 
 ## After changing a file
 
-`index.html` loads the stylesheet and scripts as `css/style.css?v=4`, `data/books.js?v=4` and `js/app.js?v=4`. When you change any of those files, raise the number in all three (to `?v=5`, and so on). That makes every visitor's browser fetch the new files instead of using an old copy.
+`index.html` loads the stylesheet and scripts as `css/style.css?v=6`, `data/books.js?v=6` and `js/app.js?v=6`. When you change any of those files, raise the number in all three (to `?v=7`, and so on). That makes every visitor's browser fetch the new files instead of using an old copy.

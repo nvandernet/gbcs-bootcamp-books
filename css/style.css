@@ -243,7 +243,11 @@ button { cursor: pointer; }
 .shelf-label:hover { color: var(--gold-hi); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .25em; }
 .shelf-hint { display: none; padding: 0 var(--gutter) 18px; margin-top: -8px; font-size: .8125rem; color: var(--mist); }
 @media (max-width: 1100px) { .shelf-hint { display: block; } }
-@media (max-width: 700px) { .shelf { --shelf-h: 212px; width: 1560px; } }
+/* Phones: no shelf and no stage. The title leads straight to the topic tiles. */
+@media (max-width: 719px), (max-height: 480px) and (max-width: 960px) {
+  .stage, .shelf-scroller, .shelf-hint { display: none; }
+  .hero { padding-bottom: 34px; }
+}
 
 /* ---------- The bar that says where you are ---------- */
 .way {
@@ -326,7 +330,7 @@ button { cursor: pointer; }
 .contents { padding-block: clamp(40px, 6vw, 76px) clamp(36px, 5vw, 64px); }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .tile {
-  position: relative; display: flex; flex-direction: column; height: 100%; min-height: 214px; padding: 130px 16px 16px; overflow: hidden;
+  position: relative; display: flex; flex-direction: column; height: 100%; padding: 130px 16px 20px; overflow: hidden;
   color: var(--cream); text-decoration: none;
   background:
     radial-gradient(130% 78% at 50% -6%, color-mix(in srgb, var(--cl) 42%, transparent), transparent 66%),
@@ -337,7 +341,6 @@ button { cursor: pointer; }
 .tile:hover, .tile:focus-visible { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--cl) 80%, transparent); }
 .tile-name { font-family: var(--display); font-weight: 400; font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); line-height: 1.1; text-wrap: balance; }
 .tile-n { margin-top: 6px; font-size: .875rem; font-weight: 500; color: var(--gold); font-variant-numeric: tabular-nums; }
-.tile small { margin-top: 2px; font-size: .8125rem; color: var(--mist); }
 .fan { position: absolute; left: 50%; top: 20px; width: 0; height: 96px; }
 .fan-b {
   position: absolute; left: -31px; bottom: 0; width: 62px; transform-origin: 50% 220%;
@@ -347,8 +350,9 @@ button { cursor: pointer; }
 .fan-b:nth-child(2) { z-index: 1; }
 .fan-b .book { box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 8px 16px -6px rgba(0,0,0,.8); }
 .tile:hover .fan-b, .tile:focus-visible .fan-b { transform: rotate(calc((var(--i) - 1) * 17deg)) translateY(-4px); }
-.dates { position: absolute; left: 0; right: 0; top: 54px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; padding-inline: 14px; font-family: var(--display); font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.05; color: var(--gold-hi); font-variant-numeric: lining-nums; }
+.dates { position: absolute; left: 0; right: 0; top: 38px; display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 8px 16px; padding-inline: 14px; font-family: var(--display); font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.05; color: var(--gold-hi); font-variant-numeric: lining-nums; }
 .dates i { font-style: normal; }
+.dates .ord { font-size: .58em; margin-left: .05em; }
 .dates i:nth-child(even) { color: var(--gold); opacity: .75; }
 @media (min-width: 760px) {
   .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -356,7 +360,7 @@ button { cursor: pointer; }
 }
 @media (min-width: 760px) and (max-width: 1139px) {
   .tiles li:first-child .fan { left: 70px; }
-  .tiles li:last-child .dates { justify-content: flex-start; padding-left: 16px; }
+  .tiles li:last-child .dates { grid-template-columns: repeat(6, auto); justify-content: flex-start; padding-left: 16px; top: 50px; }
 }
 @media (min-width: 1140px) {
   .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }

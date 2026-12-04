@@ -187,7 +187,7 @@
     feature(leads[0]);
     if (!reduceMotion && leads.length > 1) {
       timer = setInterval(function () {
-        if (taken || document.hidden || !inView || $("dialog[open]")) return;
+        if (taken || document.hidden || !inView || !scroller.offsetWidth || $("dialog[open]")) return;
         at = (at + 1) % leads.length;
         var sp = feature(leads[at]);
         if (sp && scroller.scrollWidth > scroller.clientWidth + 4) {
@@ -233,9 +233,9 @@
   var SECTIONS = [{ id: "contents", name: "All topics", nav: "All topics" }];
   if (D.courseText && bookBy[D.courseText.book]) SECTIONS.push({ id: "course-text", name: "The course text", nav: "Course text", n: 1, cl: COURSE.cloth });
   liveTopics.forEach(function (t) { SECTIONS.push({ id: "topic-" + t.id, name: t.name, nav: t.nav || t.name, n: t._n, cl: t.cloth, topic: t }); });
-  if (D.program && D.program.length) SECTIONS.push({ id: "program", name: "The six evenings", nav: "Six evenings" });
+  if (D.program && D.program.length) SECTIONS.push({ id: "program", name: "Schedule", nav: "Schedule" });
 
-  function eveningsFor(t) { return (D.program || []).filter(function (e) { return (e.topics || []).indexOf(t.id) > -1; }).length; }
+  function ordinal(n) { var v = n % 100, s = ["th", "st", "nd", "rd"]; return n + '<span class="ord">' + (s[(v - 20) % 10] || s[v] || s[0]) + "</span>"; }
   function fanHTML(list) {
     var n = Math.min(list.length, 3);
     return '<span class="fan" aria-hidden="true">' + list.slice(0, n).map(function (b, i) {
@@ -256,21 +256,19 @@
     var html = "";
     var cb = D.courseText && bookBy[D.courseText.book];
     if (cb) {
-      var nr = D.courseText.readings.length;
       html += '<li><a class="tile" href="#course-text" style="--cl:' + glowOf(cb) + '">' + fanHTML([cb]) +
-        '<b class="tile-name">The course text</b><span class="tile-n">One book for everyone</span><small>Set reading for ' + nr + (nr === 1 ? " evening" : " evenings") + "</small></a></li>";
+        '<b class="tile-name">The course text</b><span class="tile-n">' + nBooks(1) + "</span></a></li>";
     }
     liveTopics.forEach(function (t) {
-      var list = books.filter(function (b) { return b.topic === t.id; }), ev = eveningsFor(t);
+      var list = books.filter(function (b) { return b.topic === t.id; });
       html += '<li><a class="tile" href="#topic-' + t.id + '" style="--cl:' + t.cloth + '">' + fanHTML(list) +
-        '<b class="tile-name">' + esc(t.name) + '</b><span class="tile-n">' + nBooks(list.length) + "</span>" +
-        (ev ? "<small>Taught on " + ev + (ev === 1 ? " evening" : " evenings") + "</small>" : "") + "</a></li>";
+        '<b class="tile-name">' + esc(t.name) + '</b><span class="tile-n">' + nBooks(list.length) + "</span></a></li>";
     });
     if (D.program && D.program.length) {
       var first = dateParts(D.program[0].date);
       html += '<li><a class="tile tile-dates" href="#program" style="--cl:#cdb07a"><span class="dates" aria-hidden="true">' +
-        D.program.map(function (e) { return "<i>" + dateParts(e.date).n + "</i>"; }).join("") + "</span>" +
-        '<b class="tile-name">The six evenings</b><span class="tile-n">' + first.month + " " + first.year + "</span><small>What is taught each night</small></a></li>";
+        D.program.map(function (e) { return "<i>" + ordinal(dateParts(e.date).n) + "</i>"; }).join("") + "</span>" +
+        '<b class="tile-name">See schedule</b><span class="tile-n">' + first.month + " " + first.year + "</span></a></li>";
     }
     $("#tiles").innerHTML = html;
     $("#contents-p").textContent = "The " + books.length + " books sit on " + liveTopics.length + " shelves, one for each topic. Pick a shelf to see what is on it.";
@@ -363,12 +361,12 @@
       if (t.program && t.program.length) {
         prog = '<div class="on-program"><h3>At the bootcamp</h3><ul>' +
           t.program.map(function (p) { return "<li><b>" + esc(p.when) + "</b><span>" + esc(p.what) + "</span></li>"; }).join("") +
-          '</ul><p><a class="text-link" href="#program">See all six evenings</a></p></div>';
+          '</ul><p><a class="text-link" href="#program">See the schedule</a></p></div>';
       }
       var next = liveTopics[i + 1];
       var after = next
         ? '<a class="next" href="#topic-' + next.id + '" style="--cl:' + next.cloth + '"><span>Next shelf</span><b>' + esc(next.name) + "</b><small>" + nBooks(next._n) + "</small>" + icon("down") + "</a>"
-        : (D.program && D.program.length ? '<a class="next" href="#program" style="--cl:#cdb07a"><span>After the shelves</span><b>The six evenings</b>' + icon("down") + "</a>" : "");
+        : (D.program && D.program.length ? '<a class="next" href="#program" style="--cl:#cdb07a"><span>After the shelves</span><b>Schedule</b>' + icon("down") + "</a>" : "");
       html += '<section class="topic" id="topic-' + t.id + '" aria-labelledby="h-' + t.id + '" style="--cl:' + t.cloth + '">' +
         '<div class="topic-head"><div><h2 id="h-' + t.id + '">' + esc(t.name) + "</h2>" +
         '<p class="topic-count"><span class="count">' + nBooks(list.length) + "</span><span>Shelf " + (i + 1) + " of " + liveTopics.length + "</span></p>" +
@@ -719,7 +717,7 @@
   renderTopics();
   renderProgram();
   SECTIONS.forEach(function (s) { s.el = document.getElementById(s.id); });
-  $("#lede").textContent = "The " + books.length + " books recommended for the " + D.site.course + ", on one shelf. Browse by topic, read what each book is about, and buy it from an Australian Christian bookshop.";
+  $("#lede").textContent = "The " + books.length + " books recommended for the " + D.site.course + ", in one place. Browse by topic, read what each book is about, and buy it from an Australian Christian bookshop.";
   if (D.site.linksChecked) $("#checked").textContent = "Shop links were checked on " + longDate(D.site.linksChecked) + ". Stock and prices change, so check with the shop before you order.";
   syncSaved(); syncLamp(); syncMode();
 
